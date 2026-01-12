@@ -1,6 +1,6 @@
 use anchor_lang::prelude::*;
 
-declare_id!("Fg6PaFpoGXkYsidMpWTK6W2BeZ7FEfcYkg476zPFsLnS");
+declare_id!("9xydSja55ng6p1jDp9EAAddonscc1h4iRgpzQEYg24j");
 
 #[program]
 pub mod subscription_gating {
