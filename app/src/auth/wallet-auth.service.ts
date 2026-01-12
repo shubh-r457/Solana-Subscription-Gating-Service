@@ -1,7 +1,7 @@
 import { Injectable, UnauthorizedException, Logger } from '@nestjs/common';
 import * as nacl from 'tweetnacl';
 import { PublicKey } from '@solana/web3.js';
-import * as bs58 from 'bs58';
+import bs58 from 'bs58';
 
 export interface SignatureVerificationResult {
   isValid: boolean;

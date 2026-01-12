@@ -1,17 +1,18 @@
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Connection, PublicKey } from '@solana/web3.js';
-import { AnchorProvider, Program, BN } from '@coral-xyz/anchor';
+import { AnchorProvider, Program, BN, Wallet } from '@coral-xyz/anchor';
 import { RedisService } from '../redis/redis.service';
+import type { SubscriptionGating } from '../../../target/types/subscription_gating';
 
-// Import your IDL type here
+// Import your IDL
 import IDL from '../../../target/idl/subscription_gating.json';
 
 @Injectable()
 export class SolanaEventProcessor implements OnModuleInit {
   private readonly logger = new Logger(SolanaEventProcessor.name);
   private connection: Connection;
-  private program: Program;
+  private program: Program<SubscriptionGating>;
   private programId: PublicKey;
 
   constructor(
@@ -36,35 +37,43 @@ export class SolanaEventProcessor implements OnModuleInit {
    */
   private async startEventListener() {
     try {
-      // Create a minimal provider for the program
-      const provider = {
-        connection: this.connection,
-      } as any;
+      // Create a read-only wallet for the program
+      const dummyWallet = {
+        publicKey: PublicKey.default,
+        signTransaction: async (tx: any) => tx,
+        signAllTransactions: async (txs: any[]) => txs,
+      };
 
-      this.program = new Program(IDL as any, this.programId, provider);
+      const provider = new AnchorProvider(
+        this.connection,
+        dummyWallet as any,
+        { commitment: 'confirmed' }
+      );
+
+      this.program = new Program<SubscriptionGating>(IDL as any, provider);
 
       this.logger.log(`Listening to program events for ${this.programId.toString()}`);
 
       // Listen to SubscriptionCreated events
-      this.program.addEventListener('SubscriptionCreated', async (event, slot) => {
+      this.program.addEventListener('subscriptionCreated', async (event, slot) => {
         this.logger.log(`SubscriptionCreated event detected at slot ${slot}`);
         await this.handleSubscriptionCreated(event);
       });
 
       // Listen to SubscriptionRenewed events
-      this.program.addEventListener('SubscriptionRenewed', async (event, slot) => {
+      this.program.addEventListener('subscriptionRenewed', async (event, slot) => {
         this.logger.log(`SubscriptionRenewed event detected at slot ${slot}`);
         await this.handleSubscriptionRenewed(event);
       });
 
       // Listen to SubscriptionCancelled events
-      this.program.addEventListener('SubscriptionCancelled', async (event, slot) => {
+      this.program.addEventListener('subscriptionCancelled', async (event, slot) => {
         this.logger.log(`SubscriptionCancelled event detected at slot ${slot}`);
         await this.handleSubscriptionCancelled(event);
       });
 
       // Listen to SubscriptionTierUpgraded events
-      this.program.addEventListener('SubscriptionTierUpgraded', async (event, slot) => {
+      this.program.addEventListener('subscriptionTierUpgraded', async (event, slot) => {
         this.logger.log(`SubscriptionTierUpgraded event detected at slot ${slot}`);
         await this.handleTierUpgraded(event);
       });

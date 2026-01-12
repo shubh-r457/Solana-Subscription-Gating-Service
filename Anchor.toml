@@ -8,12 +8,15 @@ skip-lint = false
 [programs.localnet]
 subscription_gating = "9xydSja55ng6p1jDp9EAAddonscc1h4iRgpzQEYg24j"
 
+[programs.devnet]
+subscription_gating = "9xydSja55ng6p1jDp9EAAddonscc1h4iRgpzQEYg24j"
+
 [registry]
 url = "https://api.apr.dev"
 
 [provider]
-cluster = "localnet"
+cluster = "devnet"
 wallet = "~/.config/solana/id.json"
 
 [scripts]
-test = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"
+test = "npx ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"
