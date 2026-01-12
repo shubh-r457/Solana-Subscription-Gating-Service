@@ -1,0 +1,17 @@
+node_modules/
+dist/
+target/
+.anchor/
+.env
+*.log
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.cache/
+coverage/
+.nyc_output/
+build/
+test-ledger/

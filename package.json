@@ -1,9 +1,17 @@
 {
   "name": "solana-subscription-gating-service",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "dist/main.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "anchor build",
+    "test": "anchor test",
+    "test:anchor": "anchor test --skip-local-validator",
+    "start": "nest start",
+    "start:dev": "nest start --watch",
+    "start:debug": "nest start --debug --watch",
+    "start:prod": "node dist/main",
+    "lint": "eslint \"{app,test}/**/*.ts\" --fix",
+    "format": "prettier --write \"app/**/*.ts\" \"tests/**/*.ts\""
   },
   "repository": {
     "type": "git",
@@ -16,5 +24,28 @@
     "url": "https://github.com/shubh-r457/Solana-Subscription-Gating-Service/issues"
   },
   "homepage": "https://github.com/shubh-r457/Solana-Subscription-Gating-Service#readme",
-  "description": ""
+  "description": "",
+  "devDependencies": {
+    "@coral-xyz/anchor": "^0.32.1",
+    "@nestjs/cli": "^11.0.14",
+    "@solana/web3.js": "^1.98.4",
+    "@types/bn.js": "^5.2.0",
+    "@types/node": "^25.0.6",
+    "chai": "^6.2.2",
+    "mocha": "^11.7.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.11",
+    "@nestjs/config": "^4.0.2",
+    "@nestjs/core": "^11.1.11",
+    "@nestjs/platform-express": "^11.1.11",
+    "bs58": "^6.0.0",
+    "ioredis": "^5.9.1",
+    "redis": "^5.10.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "tweetnacl": "^1.0.3"
+  }
 }
