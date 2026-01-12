@@ -1,0 +1,20 @@
+{
+  "name": "solana-subscription-gating-service",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shubh-r457/Solana-Subscription-Gating-Service.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/shubh-r457/Solana-Subscription-Gating-Service/issues"
+  },
+  "homepage": "https://github.com/shubh-r457/Solana-Subscription-Gating-Service#readme",
+  "description": ""
+}
